@@ -5,8 +5,8 @@
     </a>
 </div>
 
-<div class="table-responsive bg-white rounded-3 shadow-sm p-3">
-    <table class="table table-hover align-middle mb-0">
+<div class="bg-white rounded-3 shadow-sm p-3">
+    <table class="table table-hover align-middle mb-0 table-mobile-stack">
         <thead class="table-light">
             <tr>
                 <th>ID</th>
@@ -21,19 +21,19 @@
         <tbody>
             <?php foreach (($users ?? []) as $user): ?>
                 <tr>
-                    <td><?= (int)$user['id'] ?></td>
-                    <td><strong><?= htmlspecialchars($user['last_name']) ?></strong></td>
-                    <td><?= htmlspecialchars($user['first_name']) ?></td>
-                    <td><?= htmlspecialchars($user['email']) ?></td>
-                    <td><?= htmlspecialchars($user['phone']) ?></td>
-                    <td>
+                    <td data-label="ID"><?= (int)$user['id'] ?></td>
+                    <td data-label="Nom"><strong><?= htmlspecialchars($user['last_name']) ?></strong></td>
+                    <td data-label="Prénom"><?= htmlspecialchars($user['first_name']) ?></td>
+                    <td data-label="Email"><?= htmlspecialchars($user['email']) ?></td>
+                    <td data-label="Téléphone"><?= htmlspecialchars($user['phone']) ?></td>
+                    <td data-label="Rôle">
                         <?php if ($user['is_admin']): ?>
                             <span class="badge bg-danger"><i class="bi bi-shield-lock me-1"></i>Admin</span>
                         <?php else: ?>
                             <span class="badge bg-info text-dark"><i class="bi bi-person me-1"></i>Utilisateur</span>
                         <?php endif; ?>
                     </td>
-                    <td class="text-end">
+                    <td class="text-end" data-label="Actions">
                         <?php 
                         $isSelf = isset($_SESSION['user']['id']) && $user['id'] == $_SESSION['user']['id']; 
                         ?>
@@ -94,7 +94,7 @@
 <!-- MODALE 1 : Changement de rôle              -->
 <!-- ========================================== -->
 <div class="modal fade" id="roleModal" tabindex="-1" aria-labelledby="roleModalLabel" aria-hidden="true">
-    <div class="modal-dialog">
+    <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
         <div class="modal-content">
             <div class="modal-header bg-primary text-white">
                 <h5 class="modal-title" id="roleModalLabel">Changer le rôle</h5>
@@ -118,7 +118,7 @@
 <!-- MODALE 2 : Suppression d'un utilisateur    -->
 <!-- ========================================== -->
 <div class="modal fade" id="deleteUserModal" tabindex="-1" aria-labelledby="deleteUserModalLabel" aria-hidden="true">
-    <div class="modal-dialog">
+    <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
         <div class="modal-content">
             <div class="modal-header bg-danger text-white">
                 <h5 class="modal-title" id="deleteUserModalLabel">Confirmer la suppression</h5>
