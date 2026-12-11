@@ -1,5 +1,5 @@
-<div class="row justify-content-center align-items-center" style="min-height: 70vh;">
-    <div class="col-md-6 col-lg-4">
+<div class="row justify-content-center align-items-center py-3 py-md-5" style="min-height: auto;">
+    <div class="col-12 col-sm-10 col-md-8 col-lg-5 col-xl-4">
         
         <!-- Carte de connexion avec ombre portée -->
         <div class="card shadow-lg border-0 rounded-4">
@@ -47,7 +47,7 @@
         </div>
         
         <!-- Petit texte sous la carte -->
-        <p class="text-center text-muted mt-4 small">
+        <p class="text-center text-muted mt-4 small px-3">
             Accès réservé aux collaborateurs de l'entreprise.
         </p>
 

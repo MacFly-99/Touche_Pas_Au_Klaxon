@@ -1,12 +1,12 @@
 # Dossiers de dépendances (générés par Composer et npm)
-vendor/
+/vendor/
 node_modules/
 
 # Fichiers de configuration locaux (à ne pas versionner)
 .env
 identifiants_test.txt
 
-# Fichiers de lock (optionnels – on les garde souvent en versionnement)
+# Fichiers de lock (ON GARDE COMPOSER.LOCK POUR LA PROD !)
 # composer.lock
 # package-lock.json
 
@@ -29,7 +29,13 @@ public/assets/js/
 *.min.css
 *.min.js
 
-# Fichiers de test locaux (surtout ne pas versionner)
-phpunit.xml
+# ⚠️ EXCEPTIONS : On force Git à inclure notre Bootstrap local
+!public/assets/vendor/
+!public/assets/vendor/**
+!public/assets/vendor/css/*.min.css
+!public/assets/vendor/js/*.min.js
+
+# Fichiers de test locaux
+# On garde phpunit.xml pour la config du projet, mais on ignore les caches
 .phpunit.cache
 .phpstan.cache

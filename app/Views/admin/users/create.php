@@ -1,5 +1,5 @@
 <div class="row justify-content-center">
-    <div class="col-md-8 col-lg-6">
+    <div class="col-12 col-md-10 col-lg-8">
         <div class="card shadow-lg border-0 rounded-4 mt-4">
             
             <!-- En-tête -->
@@ -28,13 +28,13 @@
                     
                     <!-- Infos personnelles -->
                     <div class="row mb-3">
-                        <div class="col-md-6 mb-3 mb-md-0">
+                        <div class="col-12 col-md-6 mb-3 mb-md-0">
                             <div class="form-floating">
                                 <input type="text" class="form-control" id="last_name" name="last_name" value="<?= htmlspecialchars($old['last_name'] ?? '') ?>" placeholder="Nom" required>
                                 <label for="last_name">Nom *</label>
                             </div>
                         </div>
-                        <div class="col-md-6">
+                        <div class="col-12 col-md-6">
                             <div class="form-floating">
                                 <input type="text" class="form-control" id="first_name" name="first_name" value="<?= htmlspecialchars($old['first_name'] ?? '') ?>" placeholder="Prénom" required>
                                 <label for="first_name">Prénom *</label>
@@ -43,13 +43,13 @@
                     </div>
 
                     <div class="row mb-3">
-                        <div class="col-md-6 mb-3 mb-md-0">
+                        <div class="col-12 col-md-6 mb-3 mb-md-0">
                             <div class="form-floating">
                                 <input type="email" class="form-control" id="email" name="email" value="<?= htmlspecialchars($old['email'] ?? '') ?>" placeholder="Email" required>
                                 <label for="email">Adresse Email *</label>
                             </div>
                         </div>
-                        <div class="col-md-6">
+                        <div class="col-12 col-md-6">
                             <div class="form-floating">
                                 <input type="text" class="form-control" id="phone" name="phone" value="<?= htmlspecialchars($old['phone'] ?? '') ?>" placeholder="Téléphone" required>
                                 <label for="phone">Téléphone *</label>
@@ -73,7 +73,7 @@
                     </div>
 
                     <!-- Boutons -->
-                    <div class="d-flex justify-content-between align-items-center mt-4 pt-3 border-top">
+                    <div class="d-flex flex-column-reverse flex-sm-row justify-content-between align-items-stretch align-items-sm-center gap-2 mt-4 pt-3 border-top">
                         <a href="<?= BASE_URL ?>/admin/users" class="btn btn-outline-secondary px-4">
                             <i class="bi bi-arrow-left me-1"></i> Annuler
                         </a>

@@ -16,7 +16,7 @@ if (!isset($user) || !is_array($user)) {
 ?>
 
 <div class="row justify-content-center">
-    <div class="col-md-8 col-lg-7">
+    <div class="col-12 col-lg-10 col-xl-8">
         
         <!-- Carte principale -->
         <div class="card shadow-lg border-0 rounded-4 mt-4">
@@ -49,14 +49,14 @@ if (!isset($user) || !is_array($user)) {
 
                     <!-- INFOS UTILISATEUR (Rappel) -->
                     <div class="bg-light p-3 rounded-3 mb-4 border">
-                        <div class="row align-items-center">
+                        <div class="row align-items-center g-2">
                             <div class="col-auto">
                                 <i class="bi bi-person-circle fs-2 text-secondary"></i>
                             </div>
                             <div class="col">
                                 <small class="text-muted d-block">Auteur du trajet :</small>
                                 <strong class="text-dark"><?= htmlspecialchars(($user['first_name'] ?? '') . ' ' . ($user['last_name'] ?? '')) ?></strong>
-                                <span class="text-muted small ms-2">(<?= htmlspecialchars($user['email'] ?? '') ?>)</span>
+                                <span class="text-muted small ms-2 d-block d-sm-inline text-break">(<?= htmlspecialchars($user['email'] ?? '') ?>)</span>
                             </div>
                         </div>
                     </div>
@@ -67,7 +67,7 @@ if (!isset($user) || !is_array($user)) {
                     </h5>
                     
                     <div class="row mb-3">
-                        <div class="col-md-6 mb-3 mb-md-0">
+                        <div class="col-12 col-md-6 mb-3 mb-md-0">
                             <div class="form-floating">
                                 <select class="form-select" id="departure_agency" name="departure_agency" required>
                                     <option value="" disabled <?= !isset($old['departure_agency']) ? 'selected' : '' ?>>Choisir...</option>
@@ -84,12 +84,12 @@ if (!isset($user) || !is_array($user)) {
                             </div>
                         </div>
                         
-                        <div class="col-md-6">
+                        <div class="col-12 col-md-6">
                             <div class="form-floating">
                                 <select class="form-select" id="arrival_agency" name="arrival_agency" required>
                                     <option value="" disabled <?= !isset($old['arrival_agency']) ? 'selected' : '' ?>>Choisir...</option>
                                     <?php foreach ($agencies as $agency): ?>
-                                        <option value="<?= $agency['id'] ?>"
+                                        <option value="<?= (int)$agency['id'] ?>"
                                             <?= (isset($old['arrival_agency']) && $old['arrival_agency'] == $agency['id']) 
                                                 || (!isset($old) && $trip['arrival_agency_id'] == $agency['id']) 
                                                 ? 'selected' : '' ?>>
@@ -108,14 +108,14 @@ if (!isset($user) || !is_array($user)) {
                     </h5>
                     
                     <div class="row mb-3">
-                        <div class="col-md-6 mb-3">
+                        <div class="col-12 col-md-6 mb-3">
                             <div class="form-floating">
                                 <input type="date" class="form-control" id="departure_datetime" name="departure_datetime" 
                                        value="<?= isset($old['departure_datetime']) ? htmlspecialchars($old['departure_datetime']) : date('Y-m-d', strtotime($trip['departure_datetime'])) ?>" required>
                                 <label for="departure_datetime">Date de départ *</label>
                             </div>
                         </div>
-                        <div class="col-md-6 mb-3">
+                        <div class="col-12 col-md-6 mb-3">
                             <div class="form-floating">
                                 <input type="time" class="form-control" id="departure_time" name="departure_time" 
                                        value="<?= isset($old['departure_time']) ? htmlspecialchars($old['departure_time']) : date('H:i', strtotime($trip['departure_datetime'])) ?>" required>
@@ -123,14 +123,14 @@ if (!isset($user) || !is_array($user)) {
                             </div>
                         </div>
                         
-                        <div class="col-md-6 mb-3">
+                        <div class="col-12 col-md-6 mb-3">
                             <div class="form-floating">
                                 <input type="date" class="form-control" id="arrival_datetime" name="arrival_datetime" 
                                        value="<?= isset($old['arrival_datetime']) ? htmlspecialchars($old['arrival_datetime']) : date('Y-m-d', strtotime($trip['arrival_datetime'])) ?>" required>
                                 <label for="arrival_datetime">Date d'arrivée *</label>
                             </div>
                         </div>
-                        <div class="col-md-6 mb-3">
+                        <div class="col-12 col-md-6 mb-3">
                             <div class="form-floating">
                                 <input type="time" class="form-control" id="arrival_time" name="arrival_time" 
                                        value="<?= isset($old['arrival_time']) ? htmlspecialchars($old['arrival_time']) : date('H:i', strtotime($trip['arrival_datetime'])) ?>" required>
@@ -145,7 +145,7 @@ if (!isset($user) || !is_array($user)) {
                     </h5>
 
                     <div class="row mb-4">
-                        <div class="col-md-6">
+                        <div class="col-12 col-md-6">
                             <div class="form-floating">
                                 <input type="number" class="form-control" id="total_seats" name="total_seats" 
                                        min="1" value="<?= isset($old['total_seats']) ? htmlspecialchars((string)$old['total_seats']) : htmlspecialchars((string)$trip['total_seats']) ?>" required>
@@ -155,11 +155,11 @@ if (!isset($user) || !is_array($user)) {
                     </div>
 
                     <!-- BOUTONS D'ACTION -->
-                    <div class="d-flex justify-content-between align-items-center mt-5 pt-3 border-top">
+                    <div class="d-flex flex-column-reverse flex-sm-row justify-content-between align-items-stretch align-items-sm-center gap-2 mt-4 pt-3 border-top">
                         <a href="<?= BASE_URL ?>/" class="btn btn-outline-secondary px-4">
                             <i class="bi bi-arrow-left me-1"></i> Annuler
                         </a>
-                        <button type="submit" class="btn btn-warning px-5 fw-bold shadow-sm text-dark">
+                        <button type="submit" class="btn btn-warning px-4 fw-bold shadow-sm text-dark">
                             <i class="bi bi-check-circle me-1"></i> Enregistrer
                         </button>
                     </div>

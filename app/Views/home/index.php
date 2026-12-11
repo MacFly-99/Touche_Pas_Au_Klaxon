@@ -2,7 +2,7 @@
 <div class="p-4 p-md-5 mb-4 rounded-3 text-white shadow-sm" style="background: linear-gradient(135deg, #00497c, #0074c7);">
     <div class="container-fluid py-3">
         <h1 class="display-6 display-md-5 fw-bold mb-2">Où allez-vous aujourd'hui ?</h1>
-        <p class="fs-5 mb-0">Trouvez le covoiturage parfait pour vos déplacements professionnels.</p>
+        <p class="fs-6 fs-md-5 mb-0">Trouvez le covoiturage parfait pour vos déplacements professionnels.</p>
     </div>
 </div>
 
@@ -25,19 +25,25 @@
 <?php else: ?>
     <div class="row g-4 mb-5">
         <?php foreach ($trips as $trip): ?>
-            <div class="col-md-6 col-lg-4">
+            <div class="col-12 col-md-6 col-lg-4">
                 <!-- position-relative est obligatoire pour que le stretched-link fonctionne -->
                 <div class="card h-100 shadow-sm border-0 hover-card position-relative">
                     
                     <!-- En-tête de la carte -->
-                    <div class="card-header bg-white border-bottom-0 pt-4 pb-0 d-flex justify-content-between align-items-center">
-                        <span class="badge bg-light text-dark border"><i class="bi bi-calendar-event me-1"></i> <?= date('d/m/Y', strtotime($trip['departure_datetime'])) ?></span>
+                    <div class="card-header bg-white border-bottom-0 pt-4 pb-0 d-flex justify-content-between align-items-center flex-wrap gap-2">
+                        <span class="badge bg-light text-dark border">
+                            <i class="bi bi-calendar-event me-1"></i> <?= date('d/m/Y', strtotime($trip['departure_datetime'])) ?>
+                        </span>
                         
                         <!-- Badge des places dispo -->
                         <?php if ($trip['available_seats'] > 0): ?>
-                            <span class="badge bg-success rounded-pill"><i class="bi bi-person-check me-1"></i> <?= $trip['available_seats'] ?> place(s)</span>
+                            <span class="badge bg-success rounded-pill">
+                                <i class="bi bi-person-check me-1"></i> <?= (int)$trip['available_seats'] ?> place(s)
+                            </span>
                         <?php else: ?>
-                            <span class="badge bg-danger rounded-pill"><i class="bi bi-x-circle me-1"></i> Complet</span>
+                            <span class="badge bg-danger rounded-pill">
+                                <i class="bi bi-x-circle me-1"></i> Complet
+                            </span>
                         <?php endif; ?>
                     </div>
 
@@ -47,11 +53,11 @@
                         <a href="#" class="stretched-link" 
                            data-bs-toggle="modal" 
                            data-bs-target="#detailsModal"
-                           data-trip-id="<?= $trip['id'] ?>">
+                           data-trip-id="<?= (int)$trip['id'] ?>">
                         </a>
 
                         <div class="d-flex align-items-center mb-3">
-                            <div class="bg-primary text-white rounded-circle p-2 me-3 d-flex align-items-center justify-content-center" style="width: 40px; height: 40px;">
+                            <div class="bg-primary text-white rounded-circle p-2 me-3 d-flex align-items-center justify-content-center" style="width: 40px; height: 40px; flex-shrink: 0;">
                                 <i class="bi bi-geo-alt-fill"></i>
                             </div>
                             <div>
@@ -63,7 +69,7 @@
                         <div class="border-start border-2 border-primary ms-3 ps-4 py-1 mb-3"></div>
 
                         <div class="d-flex align-items-center">
-                            <div class="bg-dark text-white rounded-circle p-2 me-3 d-flex align-items-center justify-content-center" style="width: 40px; height: 40px;">
+                            <div class="bg-dark text-white rounded-circle p-2 me-3 d-flex align-items-center justify-content-center" style="width: 40px; height: 40px; flex-shrink: 0;">
                                 <i class="bi bi-geo-fill"></i>
                             </div>
                             <div>
@@ -81,7 +87,7 @@
                         <div class="d-flex gap-2">
                             <!-- Bouton Modifier (uniquement pour l'auteur) -->
                             <?php if (isset($_SESSION['user']) && $_SESSION['user']['id'] == $trip['user_id']): ?>
-                                <a href="<?= BASE_URL ?>/trip/edit/<?= $trip['id'] ?>" class="btn btn-warning btn-sm" title="Modifier">
+                                <a href="<?= BASE_URL ?>/trip/edit/<?= (int)$trip['id'] ?>" class="btn btn-warning btn-sm" title="Modifier">
                                     <i class="bi bi-pencil-square"></i>
                                 </a>
                             <?php endif; ?>
@@ -95,7 +101,7 @@
                                 <button type="button" class="btn btn-danger btn-sm" 
                                         data-bs-toggle="modal" 
                                         data-bs-target="#deleteModal"
-                                        data-trip-id="<?= $trip['id'] ?>" title="Supprimer">
+                                        data-trip-id="<?= (int)$trip['id'] ?>" title="Supprimer">
                                     <i class="bi bi-trash"></i>
                                 </button>
                             <?php endif; ?>
@@ -113,7 +119,7 @@
 
 <!-- Modal Détails -->
 <div class="modal fade" id="detailsModal" tabindex="-1" aria-labelledby="detailsModalLabel" aria-hidden="true">
-    <div class="modal-dialog">
+    <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
         <div class="modal-content">
             <div class="modal-header bg-primary text-white">
                 <h5 class="modal-title" id="detailsModalLabel">Détails du trajet</h5>
@@ -136,7 +142,7 @@
 
 <!-- Modal de confirmation de suppression -->
 <div class="modal fade" id="deleteModal" tabindex="-1" aria-labelledby="deleteModalLabel" aria-hidden="true">
-    <div class="modal-dialog">
+    <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
         <div class="modal-content">
             <div class="modal-header bg-danger text-white">
                 <h5 class="modal-title" id="deleteModalLabel">Confirmer la suppression</h5>
@@ -159,16 +165,46 @@
 
 <script>
 document.addEventListener('DOMContentLoaded', function() {
-    // --- SCRIPT POUR LA MODALE DÉTAILS ---
-    // On écoute l'événement d'ouverture de la modale
+
+    // ==========================================
+    // HELPERS SÉCURITÉ / FORMAT
+    // ==========================================
+    function escapeHtml(value) {
+        if (value === null || value === undefined) return '';
+        return String(value).replace(/[&<>"']/g, function (m) {
+            return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m];
+        });
+    }
+
+    // Format MySQL "YYYY-MM-DD HH:MM:SS" → "JJ/MM/AAAA HH:MM" (portable)
+    function formatDateFr(dateStr) {
+        if (!dateStr) return 'N/A';
+        var parts = String(dateStr).split(' ');
+        if (parts.length < 2) return dateStr;
+        var d = parts[0].split('-');
+        var t = parts[1].split(':');
+        var date = new Date(
+            parseInt(d[0], 10),
+            parseInt(d[1], 10) - 1,
+            parseInt(d[2], 10),
+            parseInt(t[0] || 0, 10),
+            parseInt(t[1] || 0, 10),
+            parseInt(t[2] || 0, 10)
+        );
+        if (isNaN(date.getTime())) return dateStr;
+        return date.toLocaleString('fr-FR');
+    }
+
+    // ==========================================
+    // MODALE DÉTAILS
+    // ==========================================
     var detailsModal = document.getElementById('detailsModal');
     detailsModal.addEventListener('show.bs.modal', function (event) {
-        // Le bouton (ou la carte) qui a déclenché la modale
         var triggerElement = event.relatedTarget;
         var tripId = triggerElement.getAttribute('data-trip-id');
         var modalBody = document.getElementById('detailsModalBody');
         
-        // Afficher le spinner de chargement
+        // Spinner pendant le chargement
         modalBody.innerHTML = `
             <div class="text-center">
                 <div class="spinner-border text-primary" role="status">
@@ -177,54 +213,57 @@ document.addEventListener('DOMContentLoaded', function() {
             </div>
         `;
         
-        // Requête AJAX pour récupérer les détails
-        fetch('<?= BASE_URL ?>/trip/details/' + tripId)
-            .then(response => response.json())
+        // Requête AJAX
+        fetch('<?= BASE_URL ?>/trip/details/' + encodeURIComponent(tripId))
+            .then(response => {
+                if (!response.ok) throw new Error('HTTP ' + response.status);
+                return response.json();
+            })
             .then(data => {
                 if (data.error) {
-                    modalBody.innerHTML = `<div class="alert alert-danger">${data.error}</div>`;
+                    modalBody.innerHTML = `<div class="alert alert-danger">${escapeHtml(data.error)}</div>`;
                     return;
                 }
                 
-                // Afficher les détails dans la modale
+                // Échappement HTML systématique + formatage dates portable
                 modalBody.innerHTML = `
                     <div class="row mb-2">
-                        <div class="col-4 fw-bold">Auteur:</div>
-                        <div class="col-8">${data.author_first_name} ${data.author_last_name}</div>
+                        <div class="col-5 fw-bold">Auteur:</div>
+                        <div class="col-7">${escapeHtml(data.author_first_name)} ${escapeHtml(data.author_last_name)}</div>
                     </div>
                     <div class="row mb-2">
-                        <div class="col-4 fw-bold">Téléphone:</div>
-                        <div class="col-8">${data.author_phone}</div>
+                        <div class="col-5 fw-bold">Téléphone:</div>
+                        <div class="col-7">${escapeHtml(data.author_phone)}</div>
                     </div>
                     <div class="row mb-2">
-                        <div class="col-4 fw-bold">Email:</div>
-                        <div class="col-8">${data.author_email}</div>
-                    </div>
-                    <hr>
-                    <div class="row mb-2">
-                        <div class="col-4 fw-bold">Agence départ:</div>
-                        <div class="col-8">${data.departure_name}</div>
-                    </div>
-                    <div class="row mb-2">
-                        <div class="col-4 fw-bold">Date et heure départ:</div>
-                        <div class="col-8">${new Date(data.departure_datetime).toLocaleString('fr-FR')}</div>
-                    </div>
-                    <div class="row mb-2">
-                        <div class="col-4 fw-bold">Agence arrivée:</div>
-                        <div class="col-8">${data.arrival_name}</div>
-                    </div>
-                    <div class="row mb-2">
-                        <div class="col-4 fw-bold">Date et heure arrivée:</div>
-                        <div class="col-8">${new Date(data.arrival_datetime).toLocaleString('fr-FR')}</div>
+                        <div class="col-5 fw-bold">Email:</div>
+                        <div class="col-7 text-break">${escapeHtml(data.author_email)}</div>
                     </div>
                     <hr>
                     <div class="row mb-2">
-                        <div class="col-4 fw-bold">Places totales:</div>
-                        <div class="col-8">${data.total_seats}</div>
+                        <div class="col-5 fw-bold">Agence départ:</div>
+                        <div class="col-7">${escapeHtml(data.departure_name)}</div>
                     </div>
                     <div class="row mb-2">
-                        <div class="col-4 fw-bold">Places disponibles:</div>
-                        <div class="col-8">${data.available_seats}</div>
+                        <div class="col-5 fw-bold">Départ:</div>
+                        <div class="col-7">${escapeHtml(formatDateFr(data.departure_datetime))}</div>
+                    </div>
+                    <div class="row mb-2">
+                        <div class="col-5 fw-bold">Agence arrivée:</div>
+                        <div class="col-7">${escapeHtml(data.arrival_name)}</div>
+                    </div>
+                    <div class="row mb-2">
+                        <div class="col-5 fw-bold">Arrivée:</div>
+                        <div class="col-7">${escapeHtml(formatDateFr(data.arrival_datetime))}</div>
+                    </div>
+                    <hr>
+                    <div class="row mb-2">
+                        <div class="col-5 fw-bold">Places totales:</div>
+                        <div class="col-7">${escapeHtml(data.total_seats)}</div>
+                    </div>
+                    <div class="row mb-2">
+                        <div class="col-5 fw-bold">Places dispo:</div>
+                        <div class="col-7">${escapeHtml(data.available_seats)}</div>
                     </div>
                 `;
             })
@@ -234,14 +273,16 @@ document.addEventListener('DOMContentLoaded', function() {
             });
     });
 
-    // --- SCRIPT POUR LA MODALE DE SUPPRESSION ---
+    // ==========================================
+    // MODALE SUPPRESSION
+    // ==========================================
     var deleteModal = document.getElementById('deleteModal');
     deleteModal.addEventListener('show.bs.modal', function (event) {
         var button = event.relatedTarget;
         var tripId = button.getAttribute('data-trip-id');
         
         var form = deleteModal.querySelector('#deleteForm');
-        form.action = '<?= BASE_URL ?>/trip/delete/' + tripId;
+        form.action = '<?= BASE_URL ?>/trip/delete/' + encodeURIComponent(tripId);
     });
 });
 </script>
